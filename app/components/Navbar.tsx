@@ -4,7 +4,7 @@ const Navbar = () => {
     return (
         <nav className="navbar">
             <Link to="/">
-                <p className="text-2xl font-bold text-gradient">RESUMIND</p>
+                <p className="text-xl font-bold text-ink tracking-tight">Resum<span className="text-accent">AI</span></p>
             </Link>
             <Link to="/upload" className="primary-button w-fit">
                 Upload Resume

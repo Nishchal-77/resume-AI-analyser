@@ -7,7 +7,7 @@ import {useEffect, useState} from "react";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Resumind" },
+    { title: "ResumAI" },
     { name: "description", content: "Smart feedback for your dream job!" },
   ];
 }
@@ -39,7 +39,11 @@ export default function Home() {
     loadResumes()
   }, []);
 
-  return <main className="bg-[url('/images/bg-main.svg')] bg-cover">
+  const handleDeleteResume = (id: string) => {
+    setResumes((prev) => prev.filter((resume) => resume.id !== id));
+  }
+
+  return <main className="bg-[#fafafa]">
     <Navbar />
 
     <section className="main-section">
@@ -60,7 +64,7 @@ export default function Home() {
       {!loadingResumes && resumes.length > 0 && (
         <div className="resumes-section">
           {resumes.map((resume) => (
-              <ResumeCard key={resume.id} resume={resume} />
+              <ResumeCard key={resume.id} resume={resume} onDelete={handleDeleteResume} />
           ))}
         </div>
       )}

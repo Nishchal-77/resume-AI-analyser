@@ -23,18 +23,12 @@ const ScoreCircle = ({ score = 75 }: { score: number }) => {
                     strokeWidth={stroke}
                     fill="transparent"
                 />
-                {/* Partial circle with gradient */}
-                <defs>
-                    <linearGradient id="grad" x1="1" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#FF97AD" />
-                        <stop offset="100%" stopColor="#5171FF" />
-                    </linearGradient>
-                </defs>
+                {/* Partial circle */}
                 <circle
                     cx="50"
                     cy="50"
                     r={normalizedRadius}
-                    stroke="url(#grad)"
+                    stroke="#4338ca"
                     strokeWidth={stroke}
                     fill="transparent"
                     strokeDasharray={circumference}
@@ -45,7 +39,7 @@ const ScoreCircle = ({ score = 75 }: { score: number }) => {
 
             {/* Score and issues */}
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-semibold text-sm">{`${score}/100`}</span>
+                <span className="font-semibold text-sm text-ink">{`${score}/100`}</span>
             </div>
         </div>
     );
